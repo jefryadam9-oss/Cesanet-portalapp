@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CESANET WEB EDUCATION | Sistem Perangkat Ajar Guru</title>
+<style>
+:root{--navy:#102b50;--blue:#1766a5;--yellow:#f5c542;--ink:#17324d;--muted:#6b7d90}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:var(--ink);font-family:Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b50,#1c5c91);color:#fff;padding:27px max(20px,calc((100% - 1120px)/2)) 35px}
+.brand{display:flex;align-items:center;gap:12px}.mark{height:48px;width:48px;border-radius:14px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:23px}
+.brand small{display:block;color:#c6dcf0;letter-spacing:1.5px;font-size:11px;margin-top:3px}
+h1{font-size:clamp(25px,4vw,38px);margin:27px 0 7px;max-width:760px;line-height:1.15}
+header p{color:#d5e6f5;margin:0;max-width:700px;line-height:1.6}
+main{max-width:1120px;margin:25px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.intro h2{margin:0 0 5px;font-size:20px}.intro p{margin:0;color:var(--muted);font-size:13px}
+.count{background:#fff;border:1px solid #e1e9f1;border-radius:12px;padding:10px 15px;font-size:13px}.count b{color:var(--blue);font-size:20px;margin-right:5px}
+.tools{display:flex;gap:10px;margin:20px 0 15px}.search{flex:1;min-width:190px;padding:13px 14px;border:1px solid #cad8e5;border-radius:10px;font-size:14px}.select{padding:12px;border:1px solid #cad8e5;border-radius:10px;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:#fff;border:1px solid #e1e9f1;border-radius:15px;padding:18px;min-height:185px;display:flex;flex-direction:column;box-shadow:0 5px 16px #17324d0a}
+.icon{height:42px;width:42px;border-radius:12px;background:#eaf3fb;color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:700}
+.card h3{font-size:16px;margin:14px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 17px;line-height:1.45}.open{margin-top:auto;background:var(--blue);color:#fff;text-decoration:none;text-align:center;padding:11px;border-radius:9px;font-weight:650;font-size:13px}.open:hover{background:#104b7b}
+.note{margin-top:22px;padding:15px 17px;border-left:4px solid var(--yellow);background:#fff;border-radius:9px;color:#52677c;font-size:13px;line-height:1.55}
+footer{text-align:center;padding:28px 12px 32px;color:#718397;font-size:12px}
+@media(max-width:520px){.tools{flex-direction:column}.select{width:100%}}
+</style></head><body>
+<header><div class="brand"><div class="mark">CE</div><div><strong>CESANET WEB EDUCATION</strong><small>TEACHER DIGITAL WORKSPACE</small></div></div>
+<h1>SISTEM PERANGKAT AJAR GURU</h1>
+<p>Portal terintegrasi untuk membantu guru mengakses perangkat pembelajaran, administrasi kelas, penilaian, dan dokumentasi kompetensi dalam satu halaman.</p></header>
+<main><div class="intro"><div><h2>Dashboard Pendidikan</h2><p>Pilih aplikasi yang ingin digunakan.</p></div><div class="count"><b>08</b> aplikasi pendidikan</div></div>
+<div class="tools"><input id="search" class="search" placeholder="Cari aplikasi atau fungsi..." aria-label="Cari aplikasi"><select id="filter" class="select"><option value="">Semua aplikasi</option><option value="Perangkat ajar">Perangkat ajar</option><option value="Administrasi">Administrasi</option><option value="Dokumentasi">Dokumentasi</option></select></div>
+<section id="cards" class="grid"></section>
+<div class="note"><strong>Informasi:</strong> Portal ini merupakan halaman akses. Setiap aplikasi tetap berjalan melalui Google Apps Script dan memerlukan koneksi internet. Hak akses dan data masing-masing aplikasi mengikuti pengaturan Google Sheets/Apps Script yang sudah ada.</div>
+</main><footer>DESIGN BY JEFRY A MIRINO · CESANET WEB EDUCATION</footer>
+<script>
+const apps = [{"name": "Sistem Perangkat Ajar Guru", "desc": "Perangkat ajar umum", "url": "https://script.google.com/macros/s/AKfycbztH1q_OXFoAcxRW13rcPfG7VMojyr52SalWz4e2B5W_14as2aqGLS-VriarR8nyykB/exec", "icon": "book-open"}, {"name": "Aplikasi Perangkat Ajar Guru TKJ", "desc": "Perangkat ajar konsentrasi TKJ", "url": "https://script.google.com/macros/s/AKfycbxYAqJ3dVM6DO75t3L2eU5GZ3-Q2Y650xEpfZEcS-Psg5ZMj__r3qk5cfaEN9Y21jYw/exec", "icon": "network"}, {"name": "PJOK Smart Teacher", "desc": "Perangkat pembelajaran PJOK", "url": "https://script.google.com/macros/s/AKfycbwLPlXKcyv4UlkHh4iT_t502nJOVw1lAQrcg2iabPbr763JSCvviUbtGXd2pTIDpitZkQ/exec", "icon": "volleyball"}, {"name": "Absensi & Rekap Nilai TKJ", "desc": "Administrasi pembelajaran TKJ", "url": "https://script.google.com/macros/s/AKfycbynnBwLJH5EmbYJKnECkF_RWl1nMulOpFe78NNESBf_Gl6VpYOmwjA22mYD1BBPFLmwlA/exec", "icon": "clipboard-check"}, {"name": "Jam Mengajar Guru", "desc": "Administrasi jadwal mengajar", "url": "https://script.google.com/macros/s/AKfycbzvW7o6tUE2KB6XRbz6W1CoeEp47Ooc_Zs_nikaokkPCKhJEHcP9OguaT-UAkr8z9tS/exec", "icon": "clock"}, {"name": "Absen Online Guru", "desc": "Presensi guru SMKS Advent Sausapor", "url": "https://script.google.com/macros/s/AKfycbzdlEoXcogxKNHwuyJtmRz5_nxSbPla6eO6sWuOP7g_pmrvdtGAlO7Yhg4DfVCumzMrnQ/exec", "icon": "calendar-check"}, {"name": "Portofolio Kompetensi TKJ", "desc": "Dokumentasi kompetensi peserta didik", "url": "https://script.google.com/macros/s/AKfycbxardHQw3hzz7BAyq_sva-zDxuCAS7NKQx4ubfmUOlhSmU9oisD0tg3QGv_xWdpF3Ep_A/exec", "icon": "award"}, {"name": "Laporan Prakerin & Project TEFA", "desc": "Dokumentasi praktik dan TEFA", "url": "https://script.google.com/macros/s/AKfycbygtZOx9wdUIvZJ7k0qCNhWzyLs8JWf10xA17bQAO65hHsgsMUhIO-eVdME5aSz7d9aEQ/exec", "icon": "file-text"}];
+const cards=document.getElementById('cards'),search=document.getElementById('search'),filter=document.getElementById('filter');
+function category(a){if(a.name.includes('Perangkat Ajar')||a.name.includes('PJOK'))return 'Perangkat ajar';if(a.name.includes('Portofolio')||a.name.includes('Prakerin'))return 'Dokumentasi';return 'Administrasi'}
+function render(){let q=search.value.toLowerCase(),f=filter.value;let shown=apps.filter(a=>(a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q))&&(!f||category(a)===f));cards.innerHTML='';
+shown.forEach(a=>{let el=document.createElement('article');el.className='card';let ic=document.createElement('div');ic.className='icon';ic.textContent=({'book-open':'▤','network':'⌘','volleyball':'◉','clipboard-check':'✓','clock':'◷','calendar-check':'▦','award':'★','file-text':'▧'})[a.icon]||'•';let h=document.createElement('h3');h.textContent=a.name;let p=document.createElement('p');p.textContent=a.desc;let link=document.createElement('a');link.className='open';link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Buka aplikasi ↗';el.append(ic,h,p,link);cards.appendChild(el)});
+if(!shown.length){cards.innerHTML='<p style="color:#6b7d90">Aplikasi tidak ditemukan.</p>'}}
+search.addEventListener('input',render);filter.addEventListener('change',render);render();
+</script></body></html>
